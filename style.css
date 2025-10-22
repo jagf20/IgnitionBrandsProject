@@ -1,0 +1,511 @@
+/* ======================================= */
+/* 1. VARIABLES Y RESET GENERAL          */
+/* ======================================= */
+
+:root {
+    --primary-orange: #f28b24; /* Naranja principal para botón y logo */
+    --secondary-orange: #fd7e14; /* Naranja más brillante para hover */
+    --dark-background: #1a1a1a; /* Fondo oscuro casi negro */
+    --text-color-light: #ffffff; /* Color de texto claro */
+    --text-color-faded: rgba(255, 255, 255, 0.7); /* Texto desvanecido */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+    /* Ajusta este valor si la altura de tu header cambia */
+    scroll-padding-top: 0px; /* Altura aproximada de tu logo .logo-img */
+}
+
+body {
+    font-family: 'Baloo Bhaijaan 2', sans-serif;
+    background: linear-gradient(to right, var(--dark-background) 50%, #EC6910);
+    color: var(--text-color-light);
+    min-height: 439.6vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ======================================= */
+/* 2. HEADER Y NAVEGACIÓN (ESCRITORIO)     */
+/* ======================================= */
+
+.header {
+    position: fixed; /* Mantiene el header en una posición fija */
+    top: 0;      /* Lo pega al borde superior */
+    left: 0;     /* Lo pega al borde izquierdo */
+    width: 100%;     /* Asegura que ocupe todo el ancho */
+    z-index: 1000;   /* Asegura que esté siempre por encima de otros elementos */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 50px;
+
+}
+
+/* --- ESPACIO DE RELLENO para el contenido que va debajo del header fijo --- */
+.header-spacer {
+    height: 80px; /* AJUSTA: Debe coincidir con la altura total de tu header */
+    display: block;
+}
+
+/* Estilos para el logo (si es una imagen) */
+.logo-img {
+    height: 100px; /* Reducido de 150px para subir el navbar */
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+
+}
+
+.navbar ul li {
+    margin-left: 40px;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: var(--text-color-light);
+    font-size: 30px; /* Tamaño base */
+    font-weight: 400; /* Peso "flaco" por defecto */
+    /* Transición para un efecto suave en el scroll spy */
+    transition: color 0.3s ease, font-weight 0.3s ease;
+
+}
+
+.navbar ul li a:hover {
+    color: var(--primary-orange);
+}
+
+/* Estilo para el enlace activo (resaltado por Scroll Spy) */
+.navbar ul li a.active {
+    font-weight: 800; /* Peso "engordado" */
+    color: var(--primary-orange);
+}
+
+
+/* ======================================= */
+/* 3. HERO SECTION (PRINCIPAL)           */
+/* ======================================= */
+
+.hero-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-grow: 1; /* Quita esto si lo tienes */
+    padding: 100px 100px 0px 100px;
+    /* Añade estas dos líneas */
+    height: 100vh;
+    scroll-snap-align: start;
+}
+
+.hero-content {
+    flex: 1;
+    padding-left: 50px;
+    margin-right: 50px;
+}
+
+.hero-content h1 {
+    font-size: 58px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    color: #F28B24; /* Rojo para el título principal, como en tu diseño */
+}
+
+.hero-content p {
+    font-size: 24px;
+    color: var(--text-color-faded);
+    margin-bottom: 25px;
+}
+
+/* Estilo base del botón */
+.call-to-action {
+    background: var(--primary-orange);
+    padding: 10px 25px;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-block;
+    /* La transición clave para que la animación sea suave */
+    transition: background-color 0.3s ease, transform 0.7s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    font-family: 'Baloo Bhaijaan 2', sans-serif;
+    color: var(--text-color-light); /* Asegúrate que el color de texto esté definido */
+    text-decoration: none; /* Quita subrayado si es un <a> */
+}
+
+
+/* Estilo cuando pasas el mouse por encima (hover) */
+.call-to-action:hover {
+    background: var(--secondary-orange);
+    transform: translateY(-5px); /* Se mueve 2px hacia arriba */
+    
+}
+
+
+.hero-image {
+    flex: 1;
+    background-image: url('imagenes/fenix.png'); /* REEMPLAZAR con la ruta correcta de tu fénix */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    min-height: 500px;
+    margin-right: 50px;
+    /* Sombra que sigue la silueta del fénix */
+    filter: drop-shadow(0 0 40px rgba(0, 0, 0, 0.7));
+    margin-right: 0;
+}
+
+
+/* ======================================= */
+/* 4. ESTILOS DEL BOTÓN DE HAMBURGUESA     */
+/* ======================================= */
+
+.menu-toggle {
+    display: none; /* OCULTO por defecto en escritorio */
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 20;
+}
+
+.bar {
+    width: 100%;
+    height: 3px;
+    background-color: var(--text-color-light);
+    border-radius: 10px;
+    transition: all 0.3s linear;
+    transform-origin: 1px;
+}
+
+.no-scroll {
+    overflow: hidden; /* Evita que el body se desplace cuando el menú está abierto */
+}
+
+
+/* ======================================= */
+/* 5. SECCIONES DE CONTENIDO (SCROLL SPY)  */
+/* ======================================= */
+
+.placeholder-section {
+    min-height: 800px; /* NECESARIO para que el scroll spy funcione */
+    padding: 100px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--dark-background);
+    color: var(--text-color-light);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    scroll-snap-align: start;
+}
+
+.placeholder-section:nth-child(even) {
+    background-color: #2a2a2a; /* Ligeramente más claro para contraste */
+}
+
+.placeholder-section h2 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+
+/* ======================================= */
+/* 6. RESPONSIVIDAD (MÓVIL < 768px)        */
+/* ======================================= */
+
+@media (max-width: 768px) {
+
+    .header {
+        padding: 20px 30px;
+    }
+
+    /* Mostrar el botón de hamburguesa */
+    .menu-toggle {
+        display: flex;
+    }
+
+    /* Ocultar y posicionar la navegación para el menú lateral */
+    .navbar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        width: 100%;
+        background-color: var(--dark-background);
+        padding-top: 80px;
+
+        /* Ocultar el menú fuera de la pantalla */
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+        z-index: 10;
+    }
+
+
+    /* Clase para mostrar el menú (activada por JS) */
+    .navbar.open {
+        transform: translateX(0);
+    }
+
+    /* Estilos del menú móvil (vertical) */
+    .navbar ul {
+        flex-direction: column;
+        align-items: center;
+        padding: 0;
+    }
+
+    .navbar ul li {
+        margin: 20px 0;
+    }
+
+    /* Animación de hamburguesa a 'X' */
+    .menu-toggle.open .bar:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+    .menu-toggle.open .bar:nth-child(2) {
+        opacity: 0;
+    }
+    .menu-toggle.open .bar:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* Reducir el contenido principal en móvil */
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 150px 30px;
+    }
+
+    .hero-content {
+        padding-left: 0;
+        margin-bottom: 40px;
+    }
+
+    .hero-content h1 {
+        font-size: 42px;
+    }
+
+    .hero-image {
+        min-height: 350px;
+        margin-right: 0;
+        width: 100%;
+    }
+
+    /* --- RESPONSIVIDAD PARA EL SLIDER --- */
+    .slide-content {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding: 80px 30px;
+    }
+    .slide-text {
+        max-width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .slide-text h2 {
+        font-size: 42px;
+    }
+    .slide-text p {
+        font-size: 18px;
+    }
+    /* Ocultamos el clúster de imágenes en móvil */
+    .slide-images {
+        display: none;
+    }
+    .slider-pagination {
+        bottom: 20px;
+    }
+}
+
+
+/* ======================================= */
+/* 7. SLIDER DE SERVICIOS (TRANSICIÓN SLIDE) */
+/* ======================================= */
+
+.fullpage-slider {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden; /* Oculta los slides que están fuera de la vista */
+    background-color: var(--dark-background);
+    scroll-snap-align: start;
+}
+
+.slider-wrapper {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    /* La transición se aplica aquí para mover TODOS los slides */
+    transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1); /* <-- CAMBIADO A 1.2 segundos */
+}
+
+.slide {
+    /* Ya no necesita position:absolute ni opacity/visibility */
+    flex-shrink: 0; /* Evita que los slides se encojan */
+    width: 100%;    /* Cada slide ocupa el 100% del ancho del contenedor */
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    position: relative; /* Necesario para el ::before */
+}
+
+/* Overlay oscuro para legibilidad (se mantiene igual) */
+.slide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    z-index: 1;
+}
+
+.slide-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 50px;
+    height: 100%;
+    gap: 40px;
+}
+
+.slide-text {
+    flex: 1;
+    max-width: 550px;
+    color: var(--text-color-light);
+}
+
+.slide-text h2 {
+    font-size: 54px;
+    font-weight: 700;
+    color: var(--primary-orange);
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.slide-text p {
+    font-size: 24px;
+    color: var(--text-color-faded);
+    margin-bottom: 30px;
+}
+
+.slide-images {
+    flex: 1;
+    position: relative;
+    height: 500px;
+    max-width: 600px;
+    cursor: pointer; /* Añadimos cursor pointer para indicar que es clickeable */
+}
+
+/* --- ESTILO GENERAL PARA LAS IMÁGENES (AHORA DIVs) --- */
+.slide-images .slide-image {
+    position: absolute;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    /* La opacidad ahora no se usa para la transición principal */
+    opacity: 1; /* Siempre visibles */
+    /* Mantenemos la transición por si queremos animarlas individualmente después */
+    transition: opacity 0.8s ease-in-out 0.4s;
+
+    border-radius: 1.875rem; /* 30px */
+    background-color: #D9D9D9;
+    background-position: 50% 50%;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+
+/* --- Posicionamiento y Tamaño COMÚN para Imágenes --- */
+.slide-image.img-1 {
+    width: 250px; height: 350px;
+    top: 50%; left: 48%;
+    transform: translate(-50%, -30%);
+    z-index: 10;
+    border: 4px solid #FFF; /* Borde solo para img-1 */
+}
+
+.slide-image.img-2 { /* Renombrado de img-3 */
+    width: 200px; height: 250px;
+    top: 64%; left: 88%;
+    transform: translate(-50%, -30%);
+    z-index: 9;
+    border: 4px solid #FFF; /* Borde añadido a img-2 */
+}
+
+/* --- Asignación de Imágenes (background-image) por Slide --- */
+/* (Esta parte no cambia) */
+/* Slide 1 Images */
+.slide[data-index="0"] .img-1 { background-image: url('imagenes/front\ end.jpg'); }
+.slide[data-index="0"] .img-2 { background-image: url('imagenes/diseño\ grafico.png'); }
+
+/* Slide 2 Images */
+.slide[data-index="1"] .img-1 { background-image: url('imagenes/diseño\ grafico.png'); }
+.slide[data-index="1"] .img-2 { background-image: url('imagenes/diseño_ux_ui.png'); }
+
+/* Slide 3 Images */
+.slide[data-index="2"] .img-1 { background-image: url('imagenes/diseño_ux_ui.png'); }
+.slide[data-index="2"] .img-2 { background-image: url('imagenes/creacion\ de\ redes\ sociales.png'); }
+
+/* Slide 4 Images */
+.slide[data-index="3"] .img-1 { background-image: url('imagenes/creacion\ de\ redes\ sociales.png'); }
+.slide[data-index="3"] .img-2 { background-image: url('imagenes/marketindigital2.jpg'); }
+
+/* Slide 5 Images */
+.slide[data-index="4"] .img-1 { background-image: url('imagenes/marketindigital2.jpg'); }
+.slide[data-index="4"] .img-2 { background-image: url('imagenes/Mantenimiento-Preventivo-Correctivo.webp'); }
+
+/* Slide 6 Images */
+.slide[data-index="5"] .img-1 { background-image: url('imagenes/Mantenimiento-Preventivo-Correctivo.webp'); }
+.slide[data-index="5"] .img-2 { background-image: url('imagenes/front\ end.jpg'); }
+
+
+/* Ajuste individual para el título del Slide 6 */
+.slide[data-index="5"] .slide-text h2 {
+    font-size: 48px; /* Reducido aún más para que quepa en 2 líneas */
+}
+
+
+/* --- Paginación (Puntos) --- */
+.slider-pagination {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+    z-index: 20; /* Encima de todo */
+}
+
+.pagination-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.pagination-dot.active {
+    background-color: var(--text-color-light);
+}
